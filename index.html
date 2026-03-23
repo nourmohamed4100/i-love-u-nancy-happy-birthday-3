@@ -13,10 +13,57 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #ffe6eb;
+  background: black;
   text-align: center;
   direction: rtl;
   overflow: hidden;
+}
+
+img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-shadow: 2px 2px 10px black;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  position: absolute;
+  background-color: gray;
+  color: white;
 }
 
 .heart {
@@ -32,56 +79,24 @@ body {
   100% { transform: translateY(-100vh); opacity: 0; }
 }
 
-.container {
-  position: relative;
-  z-index: 2;
-}
-
-img {
-  width: 350px;
-  max-width: 90%;
-  border-radius: 15px;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font-size: 22px;
-  margin-bottom: 20px;
-}
-
-button {
-  padding: 12px 20px;
-  font-size: 16px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  margin: 10px;
-}
-
-#yes {
-  background-color: #ff4d6d;
-  color: white;
-}
-
-#no {
-  position: absolute;
-  background-color: gray;
-  color: white;
+@keyframes shake {
+  0% { transform: translate(2px, 2px); }
+  25% { transform: translate(-2px, -2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0, 0); }
 }
 </style>
 </head>
 
 <body>
 
-<audio id="bgMusic" src="music.mp3"></audio>
+<audio id="bgMusic" src="music.mp3" loop></audio>
 
 <div class="container">
   <img id="mainImage" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExamF2NHFocGdybGM1ZmNxa2J1c295bWw2ZXcyanFoajdvcjJ6Z2piYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ie4CIIvQS0bk3zwZlM/giphy.gif">
 
-  <h1 id="mainText">
-    كل سنه وانتي طيبه يا اجمل بنت في الدنيا ❤️<br>
-    هتردي عليا؟
-  </h1>
+  <h1 id="mainText"></h1>
 
   <button id="yes" onclick="yesClicked()">اه بحبك يا نور ❤️</button>
   <button id="no">لا 😢</button>
@@ -89,21 +104,32 @@ button {
 
 <script>
 const noBtn = document.getElementById("no");
-let moveCount = 0;
-const maxMoves = 10;
 
+// زر NO بيهرب 😄
 noBtn.addEventListener("mouseover", () => {
-  if (moveCount < maxMoves) {
-    const x = Math.random() * (window.innerWidth - 100);
-    const y = Math.random() * (window.innerHeight - 100);
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 120);
 
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
-
-    moveCount++;
-  }
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transition = "0.2s";
 });
 
+// كتابة الرسالة تدريجيًا 💌
+const message = "يارب تكون مبسوط وانت بتقرا الرساله ❤️";
+let i = 0;
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("mainText").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 70);
+  }
+}
+
+typeWriter();
+
+// القلوب ❤️
 function createHearts() {
   setInterval(() => {
     const heart = document.createElement("div");
@@ -120,25 +146,23 @@ function createHearts() {
   }, 300);
 }
 
+// لما تدوس YES
 function yesClicked() {
-  // تغيير الصورة
   document.getElementById("mainImage").src =
   "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN20yMnhhOW51cDBrdnJ6aWlwODhyaHRtYmtkMXZ5Znp2cDlpZzZnayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif";
 
-  // تغيير الكلام
   document.getElementById("mainText").innerHTML =
   "🎉 HAPPY BIRTHDAY NANCY 🎂❤️";
 
-  // تشغيل الموسيقى
-  document.getElementById("bgMusic").play();
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+  music.play().catch(() => {});
 
-  // تشغيل القلوب
   createHearts();
 
-  // إخفاء زر YES
-  document.getElementById("yes").style.display = "none";
+  document.body.style.animation = "shake 0.5s";
 
-  // إخفاء زر NO
+  document.getElementById("yes").style.display = "none";
   document.getElementById("no").style.display = "none";
 }
 </script>
