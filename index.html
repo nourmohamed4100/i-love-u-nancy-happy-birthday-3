@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For Nancy ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #ffe6eb;
+  text-align: center;
+  direction: rtl;
+  overflow: hidden;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+  color: red;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+img {
+  width: 350px;
+  max-width: 90%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#no {
+  position: absolute;
+  background-color: gray;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3"></audio>
+
+<div class="container">
+  <img id="mainImage" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExamF2NHFocGdybGM1ZmNxa2J1c295bWw2ZXcyanFoajdvcjJ6Z2piYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ie4CIIvQS0bk3zwZlM/giphy.gif">
+
+  <h1 id="mainText">
+    كل سنه وانتي طيبه يا اجمل بنت في الدنيا ❤️<br>
+    هتردي عليا؟
+  </h1>
+
+  <button id="yes" onclick="yesClicked()">اه بحبك يا نور ❤️</button>
+  <button id="no">لا 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+let moveCount = 0;
+const maxMoves = 10;
+
+noBtn.addEventListener("mouseover", () => {
+  if (moveCount < maxMoves) {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    moveCount++;
+  }
+});
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+
+function yesClicked() {
+  // تغيير الصورة
+  document.getElementById("mainImage").src =
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN20yMnhhOW51cDBrdnJ6aWlwODhyaHRtYmtkMXZ5Znp2cDlpZzZnayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif";
+
+  // تغيير الكلام
+  document.getElementById("mainText").innerHTML =
+  "🎉 HAPPY BIRTHDAY NANCY 🎂❤️";
+
+  // تشغيل الموسيقى
+  document.getElementById("bgMusic").play();
+
+  // تشغيل القلوب
+  createHearts();
+
+  // إخفاء زر YES
+  document.getElementById("yes").style.display = "none";
+
+  // إخفاء زر NO
+  document.getElementById("no").style.display = "none";
+}
+</script>
+
+</body>
+</html>
